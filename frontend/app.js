@@ -440,22 +440,23 @@ function updateComparisonGraphs() {
         {
           label: `${gradeA.name} (Yield: ${gradeA.yield_strength_mpa} MPa, UTS: ${gradeA.tensile_strength_mpa} MPa)`,
           data: curveA,
-          borderColor: '#38bdf8',
-          backgroundColor: 'rgba(56, 189, 248, 0.1)',
-          borderWidth: 3,
+          borderColor: '#C9303E',
+          backgroundColor: 'rgba(201, 48, 62, 0.14)',
+          borderWidth: 2,
           pointRadius: 0,
-          pointHoverRadius: 5,
+          pointHoverRadius: 4,
           tension: 0.25,
           fill: false
         },
         {
           label: `${gradeB.name} (Yield: ${gradeB.yield_strength_mpa} MPa, UTS: ${gradeB.tensile_strength_mpa} MPa)`,
           data: curveB,
-          borderColor: '#f97316',
-          backgroundColor: 'rgba(249, 115, 22, 0.1)',
-          borderWidth: 3,
+          borderColor: '#F2F1ED',
+          backgroundColor: 'rgba(242, 241, 237, 0.08)',
+          borderDash: [5, 4],
+          borderWidth: 2,
           pointRadius: 0,
-          pointHoverRadius: 5,
+          pointHoverRadius: 4,
           tension: 0.25,
           fill: false
         }
@@ -515,17 +516,17 @@ function updateComparisonGraphs() {
         {
           label: gradeA.name,
           data: radarA,
-          backgroundColor: 'rgba(56, 189, 248, 0.25)',
-          borderColor: '#38bdf8',
-          pointBackgroundColor: '#38bdf8',
+          backgroundColor: 'rgba(201, 48, 62, 0.18)',
+          borderColor: '#C9303E',
+          pointBackgroundColor: '#C9303E',
           borderWidth: 2
         },
         {
           label: gradeB.name,
           data: radarB,
-          backgroundColor: 'rgba(249, 115, 22, 0.25)',
-          borderColor: '#f97316',
-          pointBackgroundColor: '#f97316',
+          backgroundColor: 'rgba(242, 241, 237, 0.12)',
+          borderColor: '#F2F1ED',
+          pointBackgroundColor: '#F2F1ED',
           borderWidth: 2
         }
       ]
@@ -574,10 +575,10 @@ function updateComparisonGraphs() {
               gradeA.density_g_cm3 || 7.9,
               ((gradeA.max_service_temp_c || 800) / 100).toFixed(1)
             ],
-            backgroundColor: 'rgba(56, 189, 248, 0.75)',
-            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(201, 48, 62, 0.78)',
+            borderColor: '#C9303E',
             borderWidth: 1,
-            borderRadius: 6
+            borderRadius: 4
           },
           {
             label: gradeB.name,
@@ -587,10 +588,10 @@ function updateComparisonGraphs() {
               gradeB.density_g_cm3 || 7.9,
               ((gradeB.max_service_temp_c || 800) / 100).toFixed(1)
             ],
-            backgroundColor: 'rgba(249, 115, 22, 0.75)',
-            borderColor: '#f97316',
+            backgroundColor: 'rgba(242, 241, 237, 0.72)',
+            borderColor: '#F2F1ED',
             borderWidth: 1,
-            borderRadius: 6
+            borderRadius: 4
           }
         ]
       },
@@ -631,14 +632,14 @@ function updateWeightCalculator() {
   const diffPct = massA > 0 ? (((massB - massA) / massA) * 100).toFixed(1) : 0;
 
   resEl.innerHTML = `
-    <div class="weight-res-card" style="border-color: rgba(56, 189, 248, 0.4);">
+    <div class="weight-res-card" style="border-color: rgba(201, 48, 62, 0.45);">
       <div class="weight-res-label">${gradeA.name}</div>
-      <div class="weight-res-val" style="color: #38bdf8;">${massA.toFixed(2)} kg</div>
+      <div class="weight-res-val" style="color: #C9303E;">${massA.toFixed(2)} kg</div>
       <div class="subtext">Density: ${gradeA.density_g_cm3 || 7.9} g/cm³ · Melt: ${gradeA.melting_point_c || 1425}°C</div>
     </div>
-    <div class="weight-res-card" style="border-color: rgba(249, 115, 22, 0.4);">
+    <div class="weight-res-card" style="border-color: rgba(242, 241, 237, 0.22);">
       <div class="weight-res-label">${gradeB.name}</div>
-      <div class="weight-res-val" style="color: #f97316;">${massB.toFixed(2)} kg</div>
+      <div class="weight-res-val" style="color: #F2F1ED;">${massB.toFixed(2)} kg</div>
       <div class="subtext">Density: ${gradeB.density_g_cm3 || 7.9} g/cm³ · ${diffPct > 0 ? '+' + diffPct : diffPct}% mass vs A</div>
     </div>
   `;

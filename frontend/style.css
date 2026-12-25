@@ -1,21 +1,22 @@
 :root {
-  --bg-primary: #0b0b0d;
-  --bg-card: rgba(22, 23, 27, 0.78);
-  --bg-card-subtle: rgba(30, 32, 38, 0.85);
-  --border-color: rgba(248, 246, 240, 0.12);
-  --border-focus: #dc2626;
-  --text-main: #f8f6f0;
-  --text-muted: #b8b5ad;
-  --text-dim: #7c7a74;
-  --primary-color: #dc2626;
-  --primary-hover: #b91c1c;
-  --accent-cyan: #f8f6f0;
-  --accent-green: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-red: #ef4444;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --bg-primary: #0B0B0D;
+  --bg-card: #131317;
+  --bg-card-subtle: #18181D;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-focus: #C9303E;
+  --text-main: #F2F1ED;
+  --text-muted: #A3A3AA;
+  --text-dim: #6E6E77;
+  --primary-color: #C9303E;
+  --primary-hover: #DC4350;
+  --primary-tint: rgba(201, 48, 62, 0.14);
+  --accent-cyan: #F2F1ED;
+  --accent-green: #A3A3AA;
+  --accent-amber: #A3A3AA;
+  --accent-red: #C9303E;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -40,10 +41,11 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0.9rem 2.5rem;
-  background-color: rgba(11, 11, 13, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-color);
+  background: rgba(24, 24, 28, 0.56);
+  backdrop-filter: blur(16px) saturate(110%);
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+  border-bottom: 1px solid rgba(242, 241, 237, 0.09);
+  box-shadow: inset 0 1px 0 rgba(242, 241, 237, 0.12), 0 10px 30px rgba(0, 0, 0, 0.45);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -56,7 +58,7 @@ body {
 }
 
 .brand-badge {
-  background: linear-gradient(135deg, #dc2626, #991b1b);
+  background: #C9303E;
   color: #fff;
   font-weight: 800;
   font-size: 1.2rem;
@@ -1126,28 +1128,89 @@ textarea:focus {
 
 
 
-/* --- CLASSY UI POLISH & WEIGHT CALCULATOR --- */
+/* --- SELECTIVE SMOKED GLASS & INDUSTRIAL LUXURY --- */
 body {
+  background-color: #0B0B0D;
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.10), transparent 38%),
-    radial-gradient(circle at 85% 20%, rgba(248, 246, 240, 0.04), transparent 35%);
+    radial-gradient(circle at 20% 10%, rgba(242, 241, 237, 0.04), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.03), transparent 45%);
   background-attachment: fixed;
 }
 
 .hero-section h1 span, .brand-subtitle, .nav-tab.active {
-  color: #ef4444;
+  color: #C9303E;
 }
 
+/* Smoked glass strictly on primary floating/focal layers */
+.input-panel, .grade-card.rank-1, .modal-content {
+  background: rgba(24, 24, 28, 0.56) !important;
+  backdrop-filter: blur(16px) saturate(110%);
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+  border: 1px solid rgba(242, 241, 237, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 241, 237, 0.12), 0 10px 30px rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+
+/* Solid matte dark cards for secondary/nested layers */
 .card, .chart-container-card, .am-mat-card {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  background: #131317;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
 .chart-container-card:hover, .am-mat-card:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 14px 36px -10px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(242, 241, 237, 0.14);
+}
+
+/* Tabular numeric precision & right-aligned table numbers */
+.metric-val, .weight-res-val, .data-table td, .score-pill, input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table td:not(:first-child), .data-table th:not(:first-child) {
+  text-align: right;
+}
+
+/* Sleek precision range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #232329;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #C9303E;
+  border: 1px solid #F2F1ED;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #DC4350;
+}
+
+/* Printable Sales Enquiry Pack: clean light paper */
+@media print {
+  body, .modal-content, .card, .code-box {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border-color: #D1D5DB !important;
+  }
+  .navbar, .nav-actions, .modal-close {
+    display: none !important;
+  }
 }
 
 .weight-calc-grid {

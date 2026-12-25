@@ -1,15 +1,15 @@
 :root {
-  --bg-primary: #0f141c;
-  --bg-card: #18202c;
-  --bg-card-subtle: #1e293b;
-  --border-color: #2b394f;
-  --border-focus: #3b82f6;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --primary-color: #f97316;
-  --primary-hover: #ea580c;
-  --accent-cyan: #06b6d4;
+  --bg-primary: #0b0b0d;
+  --bg-card: rgba(22, 23, 27, 0.78);
+  --bg-card-subtle: rgba(30, 32, 38, 0.85);
+  --border-color: rgba(248, 246, 240, 0.12);
+  --border-focus: #dc2626;
+  --text-main: #f8f6f0;
+  --text-muted: #b8b5ad;
+  --text-dim: #7c7a74;
+  --primary-color: #dc2626;
+  --primary-hover: #b91c1c;
+  --accent-cyan: #f8f6f0;
   --accent-green: #10b981;
   --accent-amber: #f59e0b;
   --accent-red: #ef4444;
@@ -40,7 +40,9 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0.9rem 2.5rem;
-  background-color: #0d121a;
+  background-color: rgba(11, 11, 13, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
@@ -54,7 +56,7 @@ body {
 }
 
 .brand-badge {
-  background: linear-gradient(135deg, var(--primary-color), #c2410c);
+  background: linear-gradient(135deg, #dc2626, #991b1b);
   color: #fff;
   font-weight: 800;
   font-size: 1.2rem;
@@ -1127,9 +1129,13 @@ textarea:focus {
 /* --- CLASSY UI POLISH & WEIGHT CALCULATOR --- */
 body {
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
-    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.07), transparent 35%);
+    radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.10), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(248, 246, 240, 0.04), transparent 35%);
   background-attachment: fixed;
+}
+
+.hero-section h1 span, .brand-subtitle, .nav-tab.active {
+  color: #ef4444;
 }
 
 .card, .chart-container-card, .am-mat-card {

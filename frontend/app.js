@@ -279,6 +279,7 @@ function renderRecommendations(result) {
 
 let stressStrainChartInstance = null;
 let radarChartInstance = null;
+let thermalChartInstance = null;
 
 // Initialize & populate compare grade selectors
 function populateCompareDropdowns() {
@@ -552,6 +553,95 @@ function updateComparisonGraphs() {
       }
     }
   });
+
+  // 3. Render Thermal & Physical Comparison Chart
+  const thermalCanvas = document.getElementById("thermalChart");
+  if (thermalCanvas) {
+    const ctxThermal = thermalCanvas.getContext("2d");
+    if (thermalChartInstance) {
+      thermalChartInstance.destroy();
+    }
+    thermalChartInstance = new Chart(ctxThermal, {
+      type: 'bar',
+      data: {
+        labels: ['Thermal Cond. (W/m·K)', 'Expansion (µm/m·K)', 'Density (g/cm³)', 'Max Temp (×100 °C)'],
+        datasets: [
+          {
+            label: gradeA.name,
+            data: [
+              gradeA.thermal_conductivity_w_mk || 15,
+              gradeA.thermal_expansion_um_mk || 15,
+              gradeA.density_g_cm3 || 7.9,
+              ((gradeA.max_service_temp_c || 800) / 100).toFixed(1)
+            ],
+            backgroundColor: 'rgba(56, 189, 248, 0.75)',
+            borderColor: '#38bdf8',
+            borderWidth: 1,
+            borderRadius: 6
+          },
+          {
+            label: gradeB.name,
+            data: [
+              gradeB.thermal_conductivity_w_mk || 15,
+              gradeB.thermal_expansion_um_mk || 15,
+              gradeB.density_g_cm3 || 7.9,
+              ((gradeB.max_service_temp_c || 800) / 100).toFixed(1)
+            ],
+            backgroundColor: 'rgba(249, 115, 22, 0.75)',
+            borderColor: '#f97316',
+            borderWidth: 1,
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.08)' }, beginAtZero: true }
+        },
+        plugins: {
+          legend: { labels: { color: '#f8fafc', font: { family: 'Inter', size: 11 } } }
+        }
+      }
+    });
+  }
+
+  updateWeightCalculator();
+}
+
+function updateWeightCalculator() {
+  const resEl = document.getElementById("weightCalcResults");
+  if (!resEl || !allGradesCache.length) return;
+  const idA = document.getElementById("compareGradeA")?.value;
+  const idB = document.getElementById("compareGradeB")?.value;
+  const gradeA = allGradesCache.find(g => g.id === idA) || allGradesCache[0];
+  const gradeB = allGradesCache.find(g => g.id === idB) || allGradesCache[1];
+
+  const L = parseFloat(document.getElementById("calcLength")?.value) || 0;
+  const W = parseFloat(document.getElementById("calcWidth")?.value) || 0;
+  const T = parseFloat(document.getElementById("calcThick")?.value) || 0;
+  const qty = parseInt(document.getElementById("calcQty")?.value) || 1;
+
+  // Volume in cm3 = (L_mm * W_mm * T_mm) / 1000
+  const volCm3 = (L * W * T) / 1000.0;
+  const massA = ((volCm3 * (gradeA.density_g_cm3 || 7.9)) / 1000.0) * qty;
+  const massB = ((volCm3 * (gradeB.density_g_cm3 || 7.9)) / 1000.0) * qty;
+  const diffPct = massA > 0 ? (((massB - massA) / massA) * 100).toFixed(1) : 0;
+
+  resEl.innerHTML = `
+    <div class="weight-res-card" style="border-color: rgba(56, 189, 248, 0.4);">
+      <div class="weight-res-label">${gradeA.name}</div>
+      <div class="weight-res-val" style="color: #38bdf8;">${massA.toFixed(2)} kg</div>
+      <div class="subtext">Density: ${gradeA.density_g_cm3 || 7.9} g/cm³ · Melt: ${gradeA.melting_point_c || 1425}°C</div>
+    </div>
+    <div class="weight-res-card" style="border-color: rgba(249, 115, 22, 0.4);">
+      <div class="weight-res-label">${gradeB.name}</div>
+      <div class="weight-res-val" style="color: #f97316;">${massB.toFixed(2)} kg</div>
+      <div class="subtext">Density: ${gradeB.density_g_cm3 || 7.9} g/cm³ · ${diffPct > 0 ? '+' + diffPct : diffPct}% mass vs A</div>
+    </div>
+  `;
 }
 
 // Render Grade Matrix Table

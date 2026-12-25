@@ -1122,3 +1122,65 @@ textarea:focus {
   margin-bottom: 0.5rem;
 }
 
+
+
+/* --- CLASSY UI POLISH & WEIGHT CALCULATOR --- */
+body {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.07), transparent 35%);
+  background-attachment: fixed;
+}
+
+.card, .chart-container-card, .am-mat-card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.chart-container-card:hover, .am-mat-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: 0 14px 36px -10px rgba(14, 165, 233, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.weight-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.weight-calc-results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.weight-res-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.weight-res-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 0.25rem;
+}
+
+.weight-res-val {
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .weight-calc-grid, .weight-calc-results {
+    grid-template-columns: 1fr;
+  }
+}

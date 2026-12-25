@@ -292,11 +292,51 @@
         </div>
       </div>
 
+      <!-- Thermal & Physical Comparison Panel -->
+      <div class="charts-grid" style="margin-top: 1.5rem;">
+        <div class="chart-container-card">
+          <div class="chart-title-bar">
+            <h3>🌡️ Thermal & Physical Comparison</h3>
+            <span class="subtext">Conductivity, Expansion, Density & Service Temp</span>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="thermalChart"></canvas>
+          </div>
+          <p class="chart-footnote">*Thermal Conductivity (W/m·K), Coefficient of Thermal Expansion (µm/m·K), Density (g/cm³), and Max Service Temp (scaled ×100 °C).</p>
+        </div>
+
+        <div class="chart-container-card">
+          <div class="chart-title-bar">
+            <h3>⚖️ Instant Sheet / Plate Weight Calculator</h3>
+            <span class="subtext">Compare exact mass (kg) for Grade A vs Grade B</span>
+          </div>
+          <div class="weight-calc-grid">
+            <div class="form-group">
+              <label>Length (mm)</label>
+              <input type="number" id="calcLength" value="2000" min="1" oninput="updateWeightCalculator()">
+            </div>
+            <div class="form-group">
+              <label>Width (mm)</label>
+              <input type="number" id="calcWidth" value="1000" min="1" oninput="updateWeightCalculator()">
+            </div>
+            <div class="form-group">
+              <label>Thickness (mm)</label>
+              <input type="number" id="calcThick" value="3.0" step="0.1" min="0.1" oninput="updateWeightCalculator()">
+            </div>
+            <div class="form-group">
+              <label>Quantity (pcs)</label>
+              <input type="number" id="calcQty" value="10" min="1" oninput="updateWeightCalculator()">
+            </div>
+          </div>
+          <div id="weightCalcResults" class="weight-calc-results"></div>
+        </div>
+      </div>
+
       <!-- Complete Data Table (Collapsible below graphs) -->
       <div style="margin-top: 2rem;">
         <details>
           <summary class="excluded-summary" style="padding: 0.75rem 0;">
-            <span style="font-size: 1rem; color: #fff;">📋 View Complete Catalog Specifications Matrix (All 12 Grades)</span>
+            <span style="font-size: 1rem; color: #fff;">📋 View Complete Catalog Specifications Matrix (All 37 Metals & Alloys)</span>
             <span class="subtext">Expand full table</span>
           </summary>
           <div class="table-responsive" style="margin-top: 1rem;">
